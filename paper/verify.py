@@ -27,12 +27,12 @@ def digest(path):
 
 
 def read_csv(name):
-    with (ROOT / 'results' / name).open(newline='') as stream:
+    with (ROOT / 'paper' / 'data' / name).open(newline='') as stream:
         return list(csv.DictReader(stream))
 
 
 def verify():
-    manifest_name = 'provenance/bundle-sha256.json'
+    manifest_name = 'paper/provenance/bundle-sha256.json'
     manifest = json.loads((ROOT / manifest_name).read_text())
     actual = {str(p.relative_to(ROOT)) for p in ROOT.rglob('*') if p.is_file()
               and not (set(p.relative_to(ROOT).parts) & LOCAL_ONLY)}
@@ -43,7 +43,7 @@ def verify():
         require(not path.is_symlink() and path.resolve().is_relative_to(ROOT),
                 f'Unexpected external path: {name}')
         require(digest(path) == expected, f'Changed file: {name}')
-    copied = json.loads((ROOT / 'provenance/copied-files.json').read_text())
+    copied = json.loads((ROOT / 'paper/provenance/copied-files.json').read_text())
     for name, record in copied['files'].items():
         require(digest(ROOT / name) == record['sha256'], f'Changed copy: {name}')
 
@@ -70,14 +70,17 @@ def verify():
     for name in assets:
         require((paper / name).is_file(), f'Missing paper asset: {name}')
     for path in (ROOT / name for name in sorted(actual) if name.endswith('.md')):
-        for target in re.findall(r'\]\(([^\s)]+)\)', path.read_text()):
+        document = path.read_text()
+        targets = re.findall(r'\]\(([^\s)]+)\)', document)
+        targets += re.findall(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']', document)
+        for target in targets:
             if '://' in target or target.startswith(('#', 'mailto:')):
                 continue
             target = unquote(target.split('#', 1)[0])
             require((path.parent / target).exists(),
                     f'Broken local link in {path.relative_to(ROOT)}: {target}')
 
-    config = json.loads((ROOT / 'configs/paper_3layer.json').read_text())
+    config = json.loads((ROOT / 'mujoco/paper_3layer.json').read_text())
     cells = read_csv('cells126-input.csv')
     main = read_csv('endpoints-per-seed.csv')
     key = lambda row: (row['task'], row['arm'], int(row['seed']))

@@ -68,7 +68,7 @@
       "sha256": "b5de1d79b1d86850407986663511186acb575d7b7b8a4b6b0d86bfbe58cff191",
       "operation": "byte-identical copy"
     },
-    "configs/environment.lock.txt": {
+    "mujoco/environment.lock.txt": {
       "origin": "deliverables/spo_n2_paper_20261116/reproduction-source/environment.lock.txt",
       "sha256": "f7b1f28cf4ca164782a7891ec588b605be857f392e008035fdc148b66736845f",
       "operation": "byte-identical copy"
@@ -138,57 +138,57 @@
       "sha256": "f84d02b09da4ab30c853b2e9316cc4741376e94627ccfa8ede754c0a40fbfeca",
       "operation": "byte-identical copy"
     },
-    "paper/figures/attribution.png": {
+    "attribution.png": {
       "origin": "deliverables/spo_n2_paper_20261116/figures/attribution.png",
       "sha256": "650fb218d418eb50ae26ca6ef016d47a48db2c345e9a8a51fd31192202083cb6",
       "operation": "byte-identical copy"
     },
-    "paper/figures/learning-curves.png": {
+    "result.png": {
       "origin": "deliverables/spo_n2_paper_20261116/figures/learning-curves.png",
       "sha256": "64a190c833c4c884c1fc6e791f2682fb005547814a51123925e8849be93c0705",
       "operation": "byte-identical copy"
     },
-    "results/cells126-input.csv": {
+    "paper/data/cells126-input.csv": {
       "origin": "deliverables/spo_n2_paper_20261116/data/cells126-input.csv",
       "sha256": "79723e5aea3f490478066890d27597c86dfb78f1d2e8e1e72959d46b3e2f210e",
       "operation": "byte-identical copy"
     },
-    "results/compute.csv": {
+    "paper/data/compute.csv": {
       "origin": "deliverables/spo_n2_paper_20261116/data/compute.csv",
       "sha256": "aafc6edb765e0fa5caff022d43c32869b17631ef63eec4848bd0ca0f829f03eb",
       "operation": "byte-identical copy"
     },
-    "results/effects.csv": {
+    "paper/data/effects.csv": {
       "origin": "deliverables/spo_n2_paper_20261116/data/effects.csv",
       "sha256": "7ccb7e542f8719caa98c35f5ee21a080565374768c7f98407575c47f414e65df",
       "operation": "byte-identical copy"
     },
-    "results/endpoints-per-seed.csv": {
+    "paper/data/endpoints-per-seed.csv": {
       "origin": "deliverables/spo_n2_paper_20261116/data/endpoints-per-seed.csv",
       "sha256": "c309c02b53d1ec9104baff321cc740862d51a130c2facd8e4c8d92ad1661ba5a",
       "operation": "byte-identical copy"
     },
-    "results/factorial.csv": {
+    "paper/data/factorial.csv": {
       "origin": "deliverables/spo_n2_paper_20261116/data/factorial.csv",
       "sha256": "fac83f9c23607a23c70c6b085e2b82c5d2c462ce4618277045f21817c324b511",
       "operation": "byte-identical copy"
     },
-    "results/learning-curves-deciles.csv": {
+    "paper/data/learning-curves-deciles.csv": {
       "origin": "deliverables/spo_n2_paper_20261116/data/learning-curves-deciles.csv",
       "sha256": "bb290c6b39580f3f5d58b2fb1bfb606558114b9537c05a1fd75b7544218db641",
       "operation": "byte-identical copy"
     },
-    "results/main-table.csv": {
+    "paper/data/main-table.csv": {
       "origin": "deliverables/spo_n2_paper_20261116/data/main-table.csv",
       "sha256": "1b9fc2e7ed7ee24cc21852730b578abce19d5d8bfbc2c4d9eff51c313e4e5522",
       "operation": "byte-identical copy"
     },
-    "results/paired-sensitivity.csv": {
+    "paper/data/paired-sensitivity.csv": {
       "origin": "deliverables/spo_n2_paper_20261116/data/paired-sensitivity.csv",
       "sha256": "0b2df5b928e6ba2e8b7780282fbf1a4cd7bc38177982c54259f05fe1b3a64997",
       "operation": "byte-identical copy"
     },
-    "results/seed-blocks.csv": {
+    "paper/data/seed-blocks.csv": {
       "origin": "deliverables/spo_n2_paper_20261116/data/seed-blocks.csv",
       "sha256": "0ea2f551d73b4f4de7bd58b1a01eb49e609dce453724be8ed4de13b7d120b832",
       "operation": "byte-identical copy"

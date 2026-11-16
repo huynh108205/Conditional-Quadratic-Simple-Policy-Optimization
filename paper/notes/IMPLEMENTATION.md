@@ -30,8 +30,9 @@ historically combines `n2_runtime.selected_estimator` with
 backbone; the actor estimator is selected separately. Calling an upstream
 entrypoint alone does not select CQ-SPO-BC.
 
+All implementation files listed above are in `mujoco/` at the repository root.
 The platform-specific historical worker and account/queue orchestration are not
-included. The descriptive [paper configuration](../configs/paper_3layer.json)
-and [method aliases](../configs/methods.json) document the completed cohort;
+included. The descriptive [paper configuration](../../mujoco/paper_3layer.json)
+and [method aliases](../../mujoco/methods.json) document the completed cohort;
 they are not a new launch/admission protocol.
 

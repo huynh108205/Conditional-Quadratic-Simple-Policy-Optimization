@@ -1,5 +1,5 @@
 # Original SPO MuJoCo pins, plus the simulator version archived for this study.
-# PyTorch is installed separately; see docs/REPRODUCIBILITY.md.
+# PyTorch is installed separately; see paper/notes/REPRODUCIBILITY.md.
 gymnasium==0.29.1
 numpy==2.1.3
 stable_baselines3==2.3.2

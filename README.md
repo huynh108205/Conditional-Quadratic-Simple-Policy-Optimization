@@ -1,77 +1,62 @@
-# CQ-SPO
+<h1 align="center">
+  Conditioned Quadratic Simple Policy Optimization<br>
+  <sub>CQ-SPO</sub>
+</h1>
 
-**Conditioned Quadratic Simple Policy Optimization**
+CQ-SPO conditions the quadratic SPO surrogate on executed actions, using
+conditional first and second moments of the importance ratio. **CQ-SPO-BC**
+combines this actor estimator with time-limit bootstrapping and a critic MSE
+loss. The implementation builds on
+[Simple Policy Optimization](https://github.com/MyRepositories-hub/Simple-Policy-Optimization).
 
-Research snapshot for *Conditioning the Quadratic SPO Surrogate on Executed
-Actions*. The selected reporting variant is **CQ-SPO-BC**. The archived code,
-paper and CSV files retain the scientific labels `N2` and `N2_BC`; these labels
-refer to the same conditional quadratic estimator, not additional experiments.
+<div align="center">
+  <img src="result.png" width="100%" alt="Learning curves for the six MuJoCo tasks">
+</div>
 
-Based on [Simple Policy Optimization](https://github.com/MyRepositories-hub/Simple-Policy-Optimization),
-commit `9fdeda315b00cee82d1dc4e10c01db200c97e909`.
+Learning curves on six MuJoCo tasks. `N2_BC` is the archived label for
+CQ-SPO-BC; `F` and `BC` are the reference and backbone controls.
 
-## Layout
+<div align="center">
+  <img src="attribution.png" width="95%" alt="Backbone and actor-estimator comparisons">
+</div>
 
-```text
-cq-spo/
-├── README.md
-├── NOTICE.md
-├── mujoco/          # Archived implementation and dependency list
-├── configs/         # Paper configuration view, method aliases, environment lock
-├── results/         # Compact scalar tables used in the paper
-├── paper/           # PDF, LaTeX, tables, figures and Vietnamese summary
-├── docs/            # Method, reproducibility and upstream layout notes
-├── provenance/      # Original paths and SHA-256 checksums
-└── scripts/         # Static bundle verification; no training
-```
+Performance varies across tasks and random seeds. See the
+[paper](paper/paper.pdf) for the experimental protocol, complete results and
+limitations.
 
-The upstream repository separates MuJoCo and Atari. This snapshot retains the
-`mujoco/` organization for the six MuJoCo tasks studied here. See
-[upstream mapping](docs/UPSTREAM.md) for the preserved filenames and attribution.
+## Installation
 
-## Read first
-
-- [Paper PDF](paper/paper.pdf) and [LaTeX source](paper/paper.tex).
-- [Vietnamese summary](paper/TOM_TAT_VI.md).
-- [Method](docs/METHOD.md), [results](results/README.md), and
-  [reproducibility scope](docs/REPRODUCIBILITY.md).
-- [Code map](mujoco/README.md) and [configuration](configs/paper_3layer.json).
-
-## Evidence and scope
-
-The main comparison contains 108 completed cells: six tasks, six paired seeds,
-and three arms (`F`, `BC`, `N2_BC`). A three-seed factorial comparison adds
-18 `F_N2` cells, for 126 unique training cells. The actor has two hidden layers
-of width 64 and one output layer, called **three layers** in this study.
-
-CQ-SPO-BC has a higher observed task mean than F on 4/6 tasks and than BC on
-5/6 tasks. These are descriptive, exposed development results with substantial
-seed sensitivity; they do not establish universal or statistically significant
-superiority. The endpoint is late **training episode return**, not independent
-evaluation of the final checkpoint. Seven-layer follow-up results are outside
-this snapshot.
-
-This folder packages existing research artifacts. It does not introduce a new
-training CLI or claim that a fresh standalone benchmark was executed. Historical
-runtime helpers are preserved as archived; read their entrypoint distinctions
-before attempting reproduction.
-
-## Verify the prepared files
-
-From this directory, using Python 3:
+Create a Python 3.11 environment:
 
 ```bash
-python3 scripts/verify_bundle.py
+conda create -n cq_spo python=3.11 --yes
+conda activate cq_spo
 ```
 
-Verification checks file integrity, Python syntax, local dependencies, paper
-assets and cohort structure. It does not import the training stack or execute
-training. [Reproducibility notes](docs/REPRODUCIBILITY.md) distinguish this check
-from experimental reproduction.
+Install the MuJoCo dependencies and the archived PyTorch version:
 
-## Attribution and licensing
+```bash
+cd mujoco
+pip install -r requirements.txt
+pip install torch==2.5.1+cu121 --index-url https://download.pytorch.org/whl/cu121
+```
 
-Please retain the original SPO citation and upstream attribution in
-[NOTICE.md](NOTICE.md). The inspected upstream commit contains no LICENSE file;
-this preparation does not assign a new license to upstream-derived code.
+## Code and paper
 
+- `mujoco/`: policy, trainer, conditional moments and experiment configuration.
+- `paper/`: report, LaTeX source, result tables and supporting material.
+- [Implementation guide](paper/notes/IMPLEMENTATION.md) and
+  [reproducibility notes](paper/notes/REPRODUCIBILITY.md).
+- [Vietnamese summary](paper/TOM_TAT_VI.md).
+
+To verify the packaged files, run from the repository root:
+
+```bash
+python3 paper/verify.py
+```
+
+## Acknowledgements
+
+Based on SPO by Zhengpeng Xie, Qiang Zhang, Fan Yang, Marco Hutter and Renjing Xu.
+The upstream implementation also acknowledges CleanRL. Attribution, the original
+SPO citation and license information are in [NOTICE.md](NOTICE.md).

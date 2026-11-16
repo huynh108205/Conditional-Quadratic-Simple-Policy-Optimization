@@ -11,7 +11,7 @@ by Zhengpeng Xie, Qiang Zhang, Fan Yang, Marco Hutter and Renjing Xu.
 The local research extensions implement conditional first and second moments of
 the quadratic SPO surrogate, bootstrap/MSE backbone handling, and diagnostic
 instrumentation. Exact source provenance is recorded in
-[`provenance/copied-files.json`](provenance/copied-files.json).
+[`paper/provenance/copied-files.json`](paper/provenance/copied-files.json).
 
 No LICENSE file is present in the inspected upstream Git tree. No MIT, Apache
 or other license is inferred from repository visibility. This folder does not

@@ -11,12 +11,12 @@ The archived study used Python 3.11.17, NumPy 2.1.3, PyTorch 2.5.1+cu121,
 Gymnasium 0.29.1 and MuJoCo 3.15.0, with CPU execution and two Torch CPU threads.
 The CUDA build identifier records the installed Torch wheel, not GPU execution.
 
-[`configs/environment.lock.txt`](../configs/environment.lock.txt) is the exact
+[`mujoco/environment.lock.txt`](../../mujoco/environment.lock.txt) is the exact
 archived 54-package environment listing, including CUDA libraries and packages
 not directly used in training. It is an environment record, not a newly tested
 cross-platform installation lock.
 
-[`mujoco/requirements.txt`](../mujoco/requirements.txt) retains the original SPO
+[`mujoco/requirements.txt`](../../mujoco/requirements.txt) retains the original SPO
 MuJoCo dependency pins and adds the study's simulator pin. PyTorch is separate:
 the archived wheel is `torch==2.5.1+cu121` from the PyTorch cu121 wheel index.
 No dependencies were installed or upgraded during this preparation.
@@ -30,14 +30,14 @@ environment steps per complete cell, with 195,280 optimizer steps. The actor
 uses two 64-unit hidden layers plus its output layer. Canonical optimizer and
 preprocessing behavior remain in the copied implementation.
 
-[`paper_3layer.json`](../configs/paper_3layer.json) combines the six-seed paper
+[`paper_3layer.json`](../../mujoco/paper_3layer.json) combines the six-seed paper
 scope into a portable descriptive view. It does not pretend that the original
 three-seed protocol alone registered the later seed block. `F_N2` exists only
 for the first three seeds; the main three arms cover all six.
 
 ## What the bundle verifies
 
-`python3 scripts/verify_bundle.py` uses only the standard library. It verifies
+`python3 paper/verify.py` uses only the standard library. It verifies
 SHA-256 integrity, Python syntax, local import availability, LaTeX assets,
 relative Markdown links, the seed/task/arm grid and agreement of the exported
 main endpoints with the 126-cell input table. It does not import Torch, create
