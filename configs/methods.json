@@ -1,0 +1,26 @@
+{
+  "SPO": {
+    "legacy_arm": "F",
+    "backbone": "F",
+    "conditional_moments": false,
+    "reporting_seeds": 6
+  },
+  "BC": {
+    "legacy_arm": "BC",
+    "backbone": "BC",
+    "conditional_moments": false,
+    "reporting_seeds": 6
+  },
+  "CQ-SPO-BC": {
+    "legacy_arm": "N2_BC",
+    "backbone": "BC",
+    "conditional_moments": true,
+    "reporting_seeds": 6
+  },
+  "CQ-SPO on F (factorial only)": {
+    "legacy_arm": "F_N2",
+    "backbone": "F",
+    "conditional_moments": true,
+    "reporting_seeds": 3
+  }
+}

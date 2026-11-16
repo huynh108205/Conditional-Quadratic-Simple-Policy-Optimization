@@ -1,0 +1,73 @@
+{
+  "environments": [
+    "Ant-v4",
+    "HalfCheetah-v4",
+    "Hopper-v4",
+    "Humanoid-v4",
+    "HumanoidStandup-v4",
+    "Walker2d-v4"
+  ],
+  "policy_layers": 3,
+  "upstream_commit": "9fdeda315b00cee82d1dc4e10c01db200c97e909",
+  "torch_cpu_threads": 2,
+  "GPU": false,
+  "cli_steps": 10000000,
+  "realized_steps": 9998336,
+  "rollouts": 4882,
+  "batch_size": 2048,
+  "num_envs": 8,
+  "num_steps": 256,
+  "Adam_steps_per_full_run": 195280,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "endpoint": {
+    "name": "late_raw_training_episode_mean",
+    "unit": "one endpoint per independent trainingseed",
+    "window": "9*T<=10*end_step<=10*T,T=9998336",
+    "episode_weighting": "equal perepisode withinseed;equal pertrainingseed",
+    "missing": "No imputation/zero-fill/replacement;incompletecase blocksfullmatrixreport"
+  },
+  "configuration_role": "Portable descriptive view of the completed paper cohort; not a replacement for archived registered protocols.",
+  "settings": {
+    "F": {
+      "p": 2.0,
+      "actor_epsilon": 0.2,
+      "critic_epsilon": 0.2,
+      "actor_loss": "canonical",
+      "time_limit_correction": false,
+      "clip_value_loss": true,
+      "critic_loss": "clipped"
+    },
+    "BC": {
+      "p": 2.0,
+      "actor_epsilon": 0.2,
+      "critic_epsilon": 0.2,
+      "actor_loss": "canonical",
+      "time_limit_correction": true,
+      "clip_value_loss": false,
+      "critic_loss": "mse"
+    }
+  },
+  "seeds": {
+    "reporting": [
+      1010270201,
+      1010270202,
+      1010270203,
+      1010270204,
+      1010270205,
+      1010270206
+    ],
+    "factorial": [
+      1010270201,
+      1010270202,
+      1010270203
+    ]
+  },
+  "technical_gate": {
+    "target_atol": 0.0005,
+    "target_rtol": 2e-05
+  },
+  "main_cells": 108,
+  "additional_factorial_cells": 18,
+  "unique_cells": 126
+}
