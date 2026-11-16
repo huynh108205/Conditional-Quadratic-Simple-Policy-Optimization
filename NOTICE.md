@@ -1,6 +1,6 @@
 # Attribution and license status
 
-This research snapshot contains code derived from **Simple Policy Optimization**
+This implementation contains code derived from **Simple Policy Optimization**
 by Zhengpeng Xie, Qiang Zhang, Fan Yang, Marco Hutter and Renjing Xu.
 
 - Upstream repository: https://github.com/MyRepositories-hub/Simple-Policy-Optimization
@@ -8,15 +8,17 @@ by Zhengpeng Xie, Qiang Zhang, Fan Yang, Marco Hutter and Renjing Xu.
 - Paper: https://proceedings.mlr.press/v267/xie25m.html
 - The upstream README also acknowledges CleanRL.
 
-The local research extensions implement conditional first and second moments of
-the quadratic SPO surrogate, bootstrap/MSE backbone handling, and diagnostic
-instrumentation. Exact source provenance is recorded in
-[`paper/provenance/copied-files.json`](paper/provenance/copied-files.json).
+The CQ-SPO extensions implement conditional first and second ratio moments for
+the quadratic SPO surrogate, time-limit bootstrapping and a critic half-MSE loss.
+The standalone release integrates the archived three-layer CQ-SPO-BC method
+into `main.py`, `agent.py`, `trainer.py` and `moments.py`, removing historical
+experiment orchestration and diagnostic adapters. The upstream actor/critic
+initialization order, preprocessing and default optimizer settings are retained.
 
 No LICENSE file is present in the inspected upstream Git tree. No MIT, Apache
 or other license is inferred from repository visibility. This folder does not
 grant new rights over upstream-derived code. The redistribution license remains
-unresolved in this local preparation.
+unresolved.
 
 Original SPO citation:
 

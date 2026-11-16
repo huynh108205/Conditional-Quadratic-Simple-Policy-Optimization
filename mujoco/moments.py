@@ -123,12 +123,3 @@ def objective(mu, std, reference, advantages, epsilon=.2):
     if not bool((mean > 0).all()):
         raise FloatingPointError('Unrepresentable ratio; no floor')
     return value
-
-
-def domain_diagnostics(std, reference):
-    with torch.no_grad():
-        ratio2 = (std.detach().double()/reference.std).square()
-        return dict(max_variance_ratio=float(ratio2.max()),
-                    second_moment_domain_violations=int((ratio2 >= 2).sum()),
-                    sufficient_fourth_moment_domain_violations=int((ratio2 >= 4/3).sum()),
-                    note='Sufficient Gaussian domains only; bounded advantage and fixed-policy assumptions also required')

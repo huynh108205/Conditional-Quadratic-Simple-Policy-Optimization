@@ -1,5 +1,4 @@
-# Preserve archived source bytes, including original CRLF line endings.
-# Do not enable automatic EOL conversion: provenance hashes cover exact bytes.
+# Keep source and paper artifact bytes stable across platforms.
 * -text
 *.pdf binary
 *.png binary

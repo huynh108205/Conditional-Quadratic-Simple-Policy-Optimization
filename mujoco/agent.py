@@ -11,7 +11,7 @@ def layer_init(layer, std=np.sqrt(2), bias_const=0.0):
 
 
 class Agent(nn.Module):
-    def __init__(self, envs, policy_layers):
+    def __init__(self, envs):
         super().__init__()
         self.state_dim = np.array(envs.single_observation_space.shape).prod()
         self.action_dim = np.array(envs.single_action_space.shape).prod()
@@ -23,33 +23,13 @@ class Agent(nn.Module):
             layer_init(nn.Linear(64, 1), std=1.0)
         )
 
-        # If 3 layers
-        if policy_layers == 3:
-            self.actor_mean = nn.Sequential(
-                layer_init(nn.Linear(self.state_dim, 64)),
-                nn.Tanh(),
-                layer_init(nn.Linear(64, 64)),
-                nn.Tanh(),
-                layer_init(nn.Linear(64, self.action_dim), std=0.01)
-            )
-
-        # If 7 layers
-        if policy_layers == 7:
-            self.actor_mean = nn.Sequential(
-                layer_init(nn.Linear(self.state_dim, 256)),
-                nn.Tanh(),
-                layer_init(nn.Linear(256, 256)),
-                nn.Tanh(),
-                layer_init(nn.Linear(256, 128)),
-                nn.Tanh(),
-                layer_init(nn.Linear(128, 128)),
-                nn.Tanh(),
-                layer_init(nn.Linear(128, 64)),
-                nn.Tanh(),
-                layer_init(nn.Linear(64, 64)),
-                nn.Tanh(),
-                layer_init(nn.Linear(64, self.action_dim), std=0.01)
-            )
+        self.actor_mean = nn.Sequential(
+            layer_init(nn.Linear(self.state_dim, 64)),
+            nn.Tanh(),
+            layer_init(nn.Linear(64, 64)),
+            nn.Tanh(),
+            layer_init(nn.Linear(64, self.action_dim), std=0.01)
+        )
         self.actor_log_std = nn.Parameter(torch.zeros(1, self.action_dim))
 
     def get_value(self, s):
