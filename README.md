@@ -29,15 +29,45 @@ techniques.
 
 In both figures, red denotes CQ-SPO and cyan the control. Solid lines show
 seven-layer networks with five seeds; dashed lines show three-layer networks
-with six seeds. Bands are sample standard deviations. Architectures are shown
-separately, with matched task-specific axes across the two figures.
+with six seeds. Bands are sample standard deviations. Both figures use the
+original SPO-style two-row, three-column layout, with matched task-specific
+axes across the comparisons.
 
-The [latest paper](paper.pdf) (18 November 2026, r2; seven pages) reports
-198 task-method-seed endpoints across the two architecture cohorts. Performance
-varies across tasks and seeds, including losses against controls. The cohorts
-differ in depth, width and seeds, so their comparison does not isolate a causal
-effect of depth. The fixed-policy variance result does not guarantee higher
-training return. See the paper for the protocol, complete results and limitations.
+The [latest paper](paper.pdf) (24 November 2026; 20 pages) is a working
+manuscript prepared for the *International Journal of Machine Learning and
+Cybernetics*. It presents the conditional quadratic estimator, characterizes
+its raw-gradient variance domain and limits, and reports CQ-SPO versus SPO,
+component ablations and both learning-curve comparisons. The revised abstract
+and introduction foreground the method and contributions; Section 4.4 states
+the uses of AI tools and author responsibility.
+
+[Online Resource 1](OnlineResource1.pdf) (11 pages) provides supporting tables
+and protocols. Compile-ready LaTeX sources are available for the
+[paper](CQ_SPO_IJMLC_LaTeX.zip) and
+[Online Resource 1](OnlineResource1_LaTeX.zip); each archive includes its build
+instructions and the required class/style files.
+
+The main return comparison contains 198 task-method-seed endpoints; a further
+36 component runs, a small density-aligned N1/N2 follow-up, oracle checks,
+multi-epoch replay and OLD-policy critic-risk analyses retain their distinct
+evidence units. The learning-curve update preserves the plotted values and
+seed counts.
+
+Performance varies across tasks and seeds, including losses against controls.
+The architecture cohorts differ in depth, width and seeds. Both N1 and N2 remove
+latent overshoot dependence; N2 additionally preserves the expected quadratic
+SPO penalty. Fixed-candidate variance results do not guarantee better return.
+The N1/N2 follow-up aligns density precision but retains a downstream penalty-
+coefficient precision mismatch, and OLD-policy risk is not updated-policy utility.
+The reference critic loss already includes a factor of one half; C removes its
+clipped/max branch. Prospective checkpoint-evaluator tests use initial models
+and establish technical readiness, not learned-policy return improvements.
+
+This is a working journal-format manuscript, not a submitted or accepted paper.
+Author names/affiliations/contact details, funding and competing interests are
+deliberately deferred at the authors' request. Other declarations and the
+public data/code archive also require confirmation before submission.
+See the paper for complete results, assumptions and limitations.
 
 ## Installation
 
