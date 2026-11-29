@@ -11,63 +11,59 @@ critic loss; BC does not mean behavior cloning. The integrated method was
 previously labelled `N2_BC` or CQ-SPO-BC. The implementation builds on
 [Simple Policy Optimization](https://github.com/MyRepositories-hub/Simple-Policy-Optimization).
 
+## Paper and evidence
+
+The [working manuscript](paper/paper.pdf) (29 November 2026; 23 pages) is
+prepared for the *International Journal of Machine Learning and Cybernetics*.
+It includes Related Work, the conditional quadratic estimator and its moment
+domain, component ablations, same-target whole-Actor noise measurements and
+post-Adam diagnostics. [Online Resource 1](paper/OnlineResource1.pdf)
+(15 pages) contains the detailed tables and protocols.
+
+[Paper LaTeX](paper/CQ_SPO_IJMLC_LaTeX.zip) ·
+[Supplement LaTeX](paper/OnlineResource1_LaTeX.zip) ·
+[Build and Prism instructions](paper/README.md)
+
 <div align="center">
-  <img src="result.png" width="100%" alt="CQ-SPO versus F-SPO on six MuJoCo tasks with three-layer and seven-layer networks">
+  <img src="paper/figures/result.png" width="100%" alt="CQ-SPO versus F-SPO on six MuJoCo tasks, with separate three-layer and seven-layer cohorts">
 </div>
 
-**Complete-method comparison:** CQ-SPO versus the original F-SPO reference on
-six MuJoCo tasks. Differences include both BC and N2.
+**Complete-method comparison:** CQ-SPO versus F-SPO changes B, C and N2.
 
 <div align="center">
-  <img src="attribution.png" width="95%" alt="CQ-SPO versus BC-SPO on six MuJoCo tasks with three-layer and seven-layer networks">
+  <img src="paper/figures/attribution.png" width="95%" alt="CQ-SPO versus BC-SPO on the same bootstrap and critic backbone">
 </div>
 
-**Estimator comparison:** CQ-SPO versus BC-SPO, which shares the BC backbone,
-measures the incremental effect of N2 on that backbone. N2 is the methodological
-core and does not mathematically require BC; the BC ingredients are established
-techniques.
+**Estimator comparison:** CQ-SPO versus BC-SPO adds N2 on the same BC
+backbone. Circles identify CQ-SPO and triangles the control; solid/dashed
+lines identify seven-/three-layer networks (five/six seeds). Bands are sample
+standard deviations, not confidence intervals. Architectures differ in width,
+depth and seeds and are kept separate.
 
-In both figures, red denotes CQ-SPO and cyan the control. Solid lines show
-seven-layer networks with five seeds; dashed lines show three-layer networks
-with six seeds. Bands are sample standard deviations. Both figures use the
-original SPO-style two-row, three-column layout, with matched task-specific
-axes across the comparisons.
+The main cohort contains 198 task–method–seed endpoints. The 36 added
+component runs, density-aligned N1/N2 follow-up, oracle, replay and Critic-risk
+studies retain distinct cohorts and evidence units. Performance is mixed
+across tasks. The integrated CQ–F return contrast is not the effect of m2 alone.
 
-The [latest paper](paper.pdf) (24 November 2026; 20 pages) is a working
-manuscript prepared for the *International Journal of Machine Learning and
-Cybernetics*. It presents the conditional quadratic estimator, characterizes
-its raw-gradient variance domain and limits, and reports CQ-SPO versus SPO,
-component ablations and both learning-curve comparisons. The revised abstract
-and introduction foreground the method and contributions; Section 4.4 states
-the uses of AI tools and author responsibility.
+Both N1 and N2 remove latent overshoot dependence; N2 also preserves the
+complete expected quadratic SPO penalty. A same-target FULL/MC1 comparison
+removes 18.78–70.01% of the defined pre-Adam whole-Actor gradient variance
+at six exposed development states. This is not a guarantee of higher return
+or lower training cost. Post-Adam score differences are mainly penalty savings;
+the separate registered short-block return check fails its improvement rule.
+N1/N2 full-training comparisons retain precision and attribution limits.
 
-[Online Resource 1](OnlineResource1.pdf) (11 pages) provides supporting tables
-and protocols. Compile-ready LaTeX sources are available for the
-[paper](CQ_SPO_IJMLC_LaTeX.zip) and
-[Online Resource 1](OnlineResource1_LaTeX.zip); each archive includes its build
-instructions and the required class/style files.
+**Working release:** this manuscript has not been submitted or accepted.
+Author metadata and declarations remain pending. Online Resource 1 Table 9
+has a known batch-size caption discrepancy: source values use batch 5;
+512 is the number of repeated batches. See the [paper notes](paper/README.md).
 
-The main return comparison contains 198 task-method-seed endpoints; a further
-36 component runs, a small density-aligned N1/N2 follow-up, oracle checks,
-multi-epoch replay and OLD-policy critic-risk analyses retain their distinct
-evidence units. The learning-curve update preserves the plotted values and
-seed counts.
+## Repository layout
 
-Performance varies across tasks and seeds, including losses against controls.
-The architecture cohorts differ in depth, width and seeds. Both N1 and N2 remove
-latent overshoot dependence; N2 additionally preserves the expected quadratic
-SPO penalty. Fixed-candidate variance results do not guarantee better return.
-The N1/N2 follow-up aligns density precision but retains a downstream penalty-
-coefficient precision mismatch, and OLD-policy risk is not updated-policy utility.
-The reference critic loss already includes a factor of one half; C removes its
-clipped/max branch. Prospective checkpoint-evaluator tests use initial models
-and establish technical readiness, not learned-policy return improvements.
-
-This is a working journal-format manuscript, not a submitted or accepted paper.
-Author names/affiliations/contact details, funding and competing interests are
-deliberately deferred at the authors' request. Other declarations and the
-public data/code archive also require confirmation before submission.
-See the paper for complete results, assumptions and limitations.
+```text
+paper/          # Latest manuscript, supplement, LaTeX ZIPs and overview figures
+mujoco/         # Standalone CQ-SPO training implementation
+```
 
 ## Installation
 
