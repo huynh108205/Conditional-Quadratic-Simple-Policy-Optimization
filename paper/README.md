@@ -1,19 +1,22 @@
-# CQ-SPO manuscript — 29 November 2026
+# CQ-SPO manuscript — updated 9 December 2026
 
-[Paper, 23 pages](paper.pdf) · [Online Resource 1, 15 pages](OnlineResource1.pdf)
+[Current paper, 20 pages](paper.pdf) · [Main LaTeX package](CQ_SPO_IJMLC_LaTeX.zip)
 
-[Main LaTeX package](CQ_SPO_IJMLC_LaTeX.zip) · [Supplement LaTeX package](OnlineResource1_LaTeX.zip)
+The current manuscript is self-contained. It includes the full two-moment
+conditional estimator, objective-preservation and fixed-state gradient
+analysis, six-task return comparisons, five-arm component ablations for
+three-layer and seven-layer networks, and matched-target penalty-noise
+measurements. Fig.1 uses the approved lavender/teal palette.
 
-The manuscript includes Related Work, the conditional quadratic estimator,
-variance-domain analysis, component ablations, same-target noise measurements
-and post-Adam diagnostics. Adverse results and attribution limits are retained.
-This is a working manuscript; author metadata/declarations remain pending.
+## Compile the current manuscript
 
-## Compile or update Prism
+Extract `CQ_SPO_IJMLC_LaTeX.zip` into a folder and compile `main.tex` with
+pdfLaTeX. Retain the relative paths: figures are in `figures/`, and the
+bibliography style is `bst/sn-basic.bst`. The archive includes `references.bib`,
+`main.bbl`, `sn-jnl.cls`, the `bst/` directory and four figure PDFs. Additional
+template styles and the user manual are retained in the package.
 
-The archives are flat and self-contained. For the main paper, place these seven
-files together: `main.tex`, `references.bib`, `main.bbl`, `Fig1.pdf`, `Fig2.pdf`,
-`sn-jnl.cls`, `sn-basic.bst`. Select `main.tex` and pdfLaTeX. A local build uses:
+From the extracted folder:
 
 ```bash
 pdflatex main.tex
@@ -22,28 +25,38 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-The separate supplement package uses `OnlineResource1.tex` and pdfLaTeX;
-repeat compilation until references stabilize. It also includes supporting
-aggregate CSVs. Caption text and CSVs are not compilation dependencies.
+`main.pdf` in the archive is already compiled and matches `paper.pdf`.
+Keep the source hierarchy when importing or updating an online LaTeX project.
 
-## Interpretation and correction note
+## Read the comparisons
 
-Main Table 3 measures a defined pre-clipping/pre-Adam variance budget, not
-return gain or runtime savings. OR1 Tables 14–15 distinguish post-Adam score
-components from the separate registered short-block return check, whose
-improvement criterion fails.
+The five-arm ablation contains 330 endpoints: 180 with three-layer networks
+(six seeds per task and method) and 150 with seven-layer networks (five seeds).
+Return comparisons and matched-target gradient-noise measurements answer
+different questions. The FULL/MC1 control in Table 4 holds the expected
+objective fixed and measures the penalty-sampling gradient variance removed
+before norm clipping and optimizer transformations. It covers 24 fixed
+candidates from three seeds per task on two tasks, near two million
+environment steps. The measured reduction is 18.78–78.27%; it is not a
+training-wide average or a return-improvement guarantee.
 
-**OR1 Table 9, page 7:** the caption currently says “Batch-512”; its numerical
-rows describe gradients averaged over batch size **5**. **512** is the number
-of repeated empirical batches. This correction note does not change other
-batch-512 measurements in the oracle or native minibatch studies.
+## Archived Online Resource 1
 
-## Source packages
+[Online Resource 1, 15 pages](OnlineResource1.pdf) and its
+[LaTeX package](OnlineResource1_LaTeX.zip) belong to the **29 November 2026**
+manuscript revision. They are retained unchanged to preserve existing paths
+and are not a supplement to the current self-contained paper. Consult the
+current manuscript for current protocols, tables and conclusions.
 
-Both PDFs and all manuscript, bibliography, figure, class/style and published
-aggregate-data content retain their release bytes. The ZIPs are packaged for
-publication: local audit manifests and source-tracking JSON are omitted, and
-build instructions are reduced to compilation steps. The main ZIP also omits
-aggregate CSVs already supplied by the supplement package. Checksums cover
-these public artifacts and the two figure exports. Prior versions remain in
-Git history; unpublished research logs and internal reports are not included.
+Historical correction for that archive: OR1 Table 9's “Batch-512” caption
+describes numerical rows based on gradients averaged over batch size **5**;
+**512** is the number of repeated empirical batches. This note does not alter
+other batch-512 oracle or native-minibatch measurements.
+
+## Files and checksums
+
+`SHA256SUMS.txt` covers the public paper artifacts and figure exports.
+The two overview PNGs correspond to the current paper's Fig.2 (complete-method
+comparison) and Fig.3 (common-backbone estimator comparison). Build logs,
+internal audit reports, queue state and private experiment data are not part
+of the release.

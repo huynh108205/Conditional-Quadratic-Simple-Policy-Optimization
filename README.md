@@ -13,22 +13,22 @@ previously labelled `N2_BC` or CQ-SPO-BC. The implementation builds on
 
 ## Paper and evidence
 
-The [working manuscript](paper/paper.pdf) (29 November 2026; 23 pages) is
-prepared for the *International Journal of Machine Learning and Cybernetics*.
-It includes Related Work, the conditional quadratic estimator and its moment
-domain, component ablations, same-target whole-Actor noise measurements and
-post-Adam diagnostics. [Online Resource 1](paper/OnlineResource1.pdf)
-(15 pages) contains the detailed tables and protocols.
+The [current manuscript](paper/paper.pdf) (20 pages) is prepared for the
+*International Journal of Machine Learning and Cybernetics*. It presents the
+full two-moment conditional estimator, its objective-preservation and
+fixed-state gradient analysis, and experiments on six public MuJoCo tasks
+with three-layer and seven-layer networks.
 
 [Paper LaTeX](paper/CQ_SPO_IJMLC_LaTeX.zip) ·
-[Supplement LaTeX](paper/OnlineResource1_LaTeX.zip) ·
-[Build and Prism instructions](paper/README.md)
+[Build instructions and archive notes](paper/README.md)
 
 <div align="center">
-  <img src="paper/figures/result.png" width="100%" alt="CQ-SPO versus F-SPO on six MuJoCo tasks, with separate three-layer and seven-layer cohorts">
+  <img src="paper/figures/result.png" width="100%" alt="CQ-SPO versus reference SPO on six MuJoCo tasks, with separate three-layer and seven-layer cohorts">
 </div>
 
-**Complete-method comparison:** CQ-SPO versus F-SPO changes B, C and N2.
+**Complete-method comparison:** CQ-SPO versus reference SPO changes B, C and
+N2. CQ-SPO has higher mean late-training return in nine of twelve
+task–configuration comparisons; component effects depend on the task.
 
 <div align="center">
   <img src="paper/figures/attribution.png" width="95%" alt="CQ-SPO versus BC-SPO on the same bootstrap and critic backbone">
@@ -37,31 +37,31 @@ post-Adam diagnostics. [Online Resource 1](paper/OnlineResource1.pdf)
 **Estimator comparison:** CQ-SPO versus BC-SPO adds N2 on the same BC
 backbone. Circles identify CQ-SPO and triangles the control; solid/dashed
 lines identify seven-/three-layer networks (five/six seeds). Bands are sample
-standard deviations, not confidence intervals. Architectures differ in width,
-depth and seeds and are kept separate.
+standard deviations, not confidence intervals. Architectures are evaluated
+separately.
 
-The main cohort contains 198 task–method–seed endpoints. The 36 added
-component runs, density-aligned N1/N2 follow-up, oracle, replay and Critic-risk
-studies retain distinct cohorts and evidence units. Performance is mixed
-across tasks. The integrated CQ–F return contrast is not the effect of m2 alone.
+The five-arm ablation compares SPO, B-SPO, C-SPO, N2-SPO and CQ-SPO using
+330 task–method–seed endpoints: 180 for three-layer networks (six seeds per
+task and method) and 150 for seven-layer networks (five seeds). The
+common-backbone comparison uses the separate BC-SPO control.
 
-Both N1 and N2 remove latent overshoot dependence; N2 also preserves the
-complete expected quadratic SPO penalty. A same-target FULL/MC1 comparison
-removes 18.78–70.01% of the defined pre-Adam whole-Actor gradient variance
-at six exposed development states. This is not a guarantee of higher return
-or lower training cost. Post-Adam score differences are mainly penalty savings;
-the separate registered short-block return check fails its improvement rule.
-N1/N2 full-training comparisons retain precision and attribution limits.
+N2 preserves the expected quadratic SPO objective while integrating out
+latent overshoot. A matched-target FULL/MC1 comparison at 24 fixed candidates
+from three seeds per task on two tasks removes 18.78–78.27% of whole-Actor
+gradient trace variance before norm clipping and optimizer transformations.
+These are local measurements on saved rollouts near two million environment
+steps, not training-wide variance averages or guarantees of higher return.
 
-**Working release:** this manuscript has not been submitted or accepted.
-Author metadata and declarations remain pending. Online Resource 1 Table 9
-has a known batch-size caption discrepancy: source values use batch 5;
-512 is the number of repeated batches. See the [paper notes](paper/README.md).
+The current manuscript is self-contained. The older
+[Online Resource 1](paper/OnlineResource1.pdf) and
+[supplement source](paper/OnlineResource1_LaTeX.zip) are retained at their
+existing paths as archived material from the 29 November 2026 revision;
+they are not a supplement to the current paper.
 
 ## Repository layout
 
 ```text
-paper/          # Latest manuscript, supplement, LaTeX ZIPs and overview figures
+paper/          # Current manuscript, LaTeX ZIP, overview figures and archived supplement
 mujoco/         # Standalone CQ-SPO training implementation
 ```
 

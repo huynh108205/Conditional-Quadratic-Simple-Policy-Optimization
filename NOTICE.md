@@ -32,6 +32,6 @@ Original SPO citation:
 }
 ```
 
-The paper is preserved with its existing title and generic author designation;
-this preparation does not invent authorship, affiliation or publication status.
+The manuscript includes the author names and affiliations supplied by the
+authors. Publication or acceptance is not implied.
 
