@@ -32,6 +32,3 @@ Original SPO citation:
 }
 ```
 
-The manuscript includes the author names and affiliations supplied by the
-authors. Publication or acceptance is not implied.
-

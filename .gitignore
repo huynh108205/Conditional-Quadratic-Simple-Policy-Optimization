@@ -41,3 +41,6 @@ events.out.tfevents.*
 *.fdb_latexmk
 *.synctex.gz
 
+
+# Manuscript packages are maintained outside this code repository
+/paper/

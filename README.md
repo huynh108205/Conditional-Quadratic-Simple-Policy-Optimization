@@ -11,19 +11,14 @@ critic loss; BC does not mean behavior cloning. The integrated method was
 previously labelled `N2_BC` or CQ-SPO-BC. The implementation builds on
 [Simple Policy Optimization](https://github.com/MyRepositories-hub/Simple-Policy-Optimization).
 
-## Paper and evidence
+## Results
 
-The [current manuscript](paper/paper.pdf) (20 pages) is prepared for the
-*International Journal of Machine Learning and Cybernetics*. It presents the
-full two-moment conditional estimator, its objective-preservation and
-fixed-state gradient analysis, and experiments on six public MuJoCo tasks
-with three-layer and seven-layer networks.
-
-[Paper LaTeX](paper/CQ_SPO_IJMLC_LaTeX.zip) ·
-[Build instructions and archive notes](paper/README.md)
+CQ-SPO is evaluated on six public MuJoCo continuous-control tasks with
+three-layer and seven-layer networks. The figures below summarize the
+complete-method and common-backbone comparisons.
 
 <div align="center">
-  <img src="paper/figures/result.png" width="100%" alt="CQ-SPO versus reference SPO on six MuJoCo tasks, with separate three-layer and seven-layer cohorts">
+  <img src="result.png" width="100%" alt="CQ-SPO versus reference SPO on six MuJoCo tasks, with separate three-layer and seven-layer cohorts">
 </div>
 
 **Complete-method comparison:** CQ-SPO versus reference SPO changes B, C and
@@ -31,7 +26,7 @@ N2. CQ-SPO has higher mean late-training return in nine of twelve
 task–configuration comparisons; component effects depend on the task.
 
 <div align="center">
-  <img src="paper/figures/attribution.png" width="95%" alt="CQ-SPO versus BC-SPO on the same bootstrap and critic backbone">
+  <img src="attribution.png" width="95%" alt="CQ-SPO versus BC-SPO on the same bootstrap and critic backbone">
 </div>
 
 **Estimator comparison:** CQ-SPO versus BC-SPO adds N2 on the same BC
@@ -52,17 +47,14 @@ gradient trace variance before norm clipping and optimizer transformations.
 These are local measurements on saved rollouts near two million environment
 steps, not training-wide variance averages or guarantees of higher return.
 
-The current manuscript is self-contained. The older
-[Online Resource 1](paper/OnlineResource1.pdf) and
-[supplement source](paper/OnlineResource1_LaTeX.zip) are retained at their
-existing paths as archived material from the 29 November 2026 revision;
-they are not a supplement to the current paper.
-
 ## Repository layout
 
 ```text
-paper/          # Current manuscript, LaTeX ZIP, overview figures and archived supplement
-mujoco/         # Standalone CQ-SPO training implementation
+mujoco/          # Standalone CQ-SPO training implementation
+README.md        # Method overview, results and usage
+NOTICE.md        # Attribution and license information
+result.png       # Complete-method comparison
+attribution.png  # Common-backbone estimator comparison
 ```
 
 ## Installation
